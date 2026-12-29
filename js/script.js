@@ -1,4 +1,7 @@
 const P = {
+  edit: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
+  trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
+  addlist: "M4 6h12M4 12h8M4 18h8M18 14v8M14 18h8",
   home: "M3 11l9-8 9 8v10h-6v-6H9v6H3z",
   doa: "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14",
   hafal:
@@ -144,7 +147,7 @@ const item = ([
   id,
   d,
 ]) => `<article class="card doa"><div class="row">${ic(CATS[catOf(d)], "big blue")}<div class="grow" data-open><b>${esc(d.title)}</b><small>${catOf(d)}</small></div><button class="star ${d.fav ? "on" : ""}" data-star="${id}" aria-label="Favorit">${ic("star")}</button></div>
-<div class="arab" data-open>${esc(d.text)}</div><div class="end">${badge(d)}</div><div class="more" hidden>${texts(d)}<button class="link" data-edit="${id}">Ubah</button><button class="link" data-del="${id}">Hapus</button></div></article>`;
+<div class="arab" data-open>${esc(d.text)}</div><div class="end">${badge(d)}</div><div class="more" hidden>${texts(d)}<button class="act" data-edit="${id}" aria-label="Ubah" title="Ubah">${ic("edit")}</button><button class="act danger" data-del="${id}" aria-label="Hapus" title="Hapus">${ic("trash")}</button></div></article>`;
 const found = () =>
   list()
     .filter(
@@ -453,7 +456,7 @@ const ayatFields = (a = {}) =>
   <label>Latin<textarea data-f="latin" rows="2">${esc(a.latin)}</textarea></label>
   <label>Terjemahan<textarea data-f="mean" rows="2">${esc(a.mean)}</textarea></label>
   <label>Deskripsi (opsional)<textarea data-f="note" rows="2">${esc(a.note)}</textarea></label>
-  <button type="button" class="link" data-grm>Hapus ayat ini</button></fieldset>`;
+  <button type="button" class="act danger" data-grm aria-label="Hapus ayat ini" title="Hapus ayat ini">${ic("trash")}</button></fieldset>`;
 const doaPage = pages.doa;
 pages.doa = () => {
   const [top, body] = doaPage();
@@ -470,7 +473,7 @@ pages.group = () => [
           g,
         ]) => `<details class="card"><summary><b>${esc(g.title)}</b><small>${g.items.length} ayat</small></summary>
 ${g.items.map((a, i) => `<section class="verse-item"><span class="count">Ayat ${i + 1}</span>${a.title ? `<h2>${esc(a.title)}</h2>` : ""}<div class="arab">${esc(a.arab)}</div>${texts(a)}${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}</section>`).join("")}
-<button class="link" data-gedit="${id}">Ubah / tambah ayat</button><button class="link" data-gdel="${id}">Hapus</button></details>`,
+<button class="act" data-gedit="${id}" aria-label="Ubah atau tambah ayat" title="Ubah atau tambah ayat">${ic("addlist")}</button><button class="act danger" data-gdel="${id}" aria-label="Hapus kelompok" title="Hapus kelompok">${ic("trash")}</button></details>`,
       )
       .join("") || '<p class="center">Belum ada kelompok doa.</p>'),
 ];

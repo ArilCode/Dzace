@@ -1,6 +1,6 @@
 // Naikkan angka versi setiap kali ada file yang diubah
-const VERSION = "dzace-v7";
-const FILES = [
+const VERSION = "dzace-v8";
+const FILES = ["fonts/cinzel-decorative-latin-700-normal.woff2", "fonts/plus-jakarta-sans-latin-400-normal.woff2", "fonts/plus-jakarta-sans-latin-600-normal.woff2", "fonts/plus-jakarta-sans-latin-800-normal.woff2", "fonts/plus-jakarta-sans-latin-ext-400-normal.woff2", "fonts/plus-jakarta-sans-latin-ext-600-normal.woff2", "fonts/plus-jakarta-sans-latin-ext-800-normal.woff2", "fonts/scheherazade-new-arabic-400-normal.woff2", "fonts/scheherazade-new-arabic-700-normal.woff2", "fonts/scheherazade-new-latin-400-normal.woff2", "fonts/scheherazade-new-latin-700-normal.woff2", "fonts/scheherazade-new-latin-ext-400-normal.woff2", "fonts/scheherazade-new-latin-ext-700-normal.woff2", 
   "./",
   "index.html",
   "manifest.webmanifest",

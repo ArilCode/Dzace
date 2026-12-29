@@ -610,7 +610,11 @@ function wrap(ctx, text, width) {
   return lines;
 }
 async function shareCard(title, d) {
-  await Promise.all([document.fonts.load("60px Amiri", d.arab), document.fonts.load("40px Inter")]).catch(() => {});
+  await Promise.all([
+    document.fonts.load("80px 'Scheherazade New'", d.arab || "\u0627"),
+    ...["400", "italic 400", "800"].map((w) => document.fonts.load(`${w} 40px 'Plus Jakarta Sans'`, "a\u0101" + title + d.latin + d.mean)),
+    document.fonts.load("700 72px 'Cinzel Decorative'"),
+  ]).catch(() => {});
   const c = document.createElement("canvas");
   c.width = 1080;
   c.height = 1920;
@@ -625,10 +629,10 @@ async function shareCard(title, d) {
   x.roundRect ? x.roundRect(60, 220, 960, 1540, 48) : x.rect(60, 220, 960, 1540);
   x.fill();
   const parts = [
-    [title, "800", 52, "Inter", "#0b4a36"],
-    [d.arab, "400", 76, "Amiri", "#14261f"],
-    [d.latin, "italic 400", 40, "Inter", "#2f7d4f"],
-    [d.mean, "400", 38, "Inter", "#14261f"],
+    [title, "800", 52, "'Plus Jakarta Sans'", "#0b4a36"],
+    [d.arab, "400", 86, "'Scheherazade New'", "#14261f"],
+    [d.latin, "italic 400", 40, "'Plus Jakarta Sans'", "#2f7d4f"],
+    [d.mean, "400", 38, "'Plus Jakarta Sans'", "#14261f"],
   ].filter((p) => p[0]);
   let blocks, height, k = 1.05;
   do {
@@ -636,7 +640,7 @@ async function shareCard(title, d) {
     blocks = parts.map(([text, weight, size, family, color]) => {
       const font = `${weight} ${size * k}px ${family}, serif`;
       x.font = font;
-      return { font, color, rtl: family === "Amiri", step: size * k * (family === "Amiri" ? 2 : 1.5), lines: wrap(x, text, 840) };
+      return { font, color, rtl: family === "'Scheherazade New'", step: size * k * (family === "'Scheherazade New'" ? 2 : 1.5), lines: wrap(x, text, 840) };
     });
     height = blocks.reduce((h, b) => h + b.lines.length * b.step + 50, -50);
   } while (height > 1420 && k > 0.35);
@@ -656,11 +660,11 @@ async function shareCard(title, d) {
   }
   x.direction = "ltr";
   x.fillStyle = "#fff";
-  x.font = "800 64px Inter, sans-serif";
+  x.font = "700 72px 'Cinzel Decorative', serif";
   x.fillText("DZACE", 540, 130);
-  x.font = "32px Inter, sans-serif";
+  x.font = "32px 'Plus Jakarta Sans', sans-serif";
   x.fillText("Tempat menyimpan setiap doa", 540, 1815);
-  x.font = "800 36px Inter, sans-serif";
+  x.font = "800 36px 'Plus Jakarta Sans', sans-serif";
   x.fillText("dzace.vercel.app", 540, 1875);
   c.toBlob(async (blob) => {
     const file = new File([blob], fileName(title) + ".png", { type: "image/png" });

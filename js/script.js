@@ -739,3 +739,34 @@ document.addEventListener("click", (e) => {
   if ("backup" in k) saveFile("cadangan-" + new Date().toISOString().slice(0, 10), data, groups);
   if ("restore" in k) restore();
 });
+
+/* tombol unduh aplikasi: hanya muncul kalau belum terpasang */
+let installPrompt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function syncInstall() {
+  const show = page === "home" && !standalone() && (installPrompt || isIos);
+  const btn = $(".install");
+  if (!show) return btn?.remove();
+  if (btn) return;
+  $("#top").insertAdjacentHTML("beforeend", `<button class="install">${ic("download")}Unduh Aplikasi</button>`);
+}
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  installPrompt = e;
+  syncInstall();
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  syncInstall();
+});
+document.addEventListener("click", async (e) => {
+  if (!e.target.closest(".install")) return;
+  if (!installPrompt) return alert("Di iPhone: tekan tombol Bagikan di Safari, lalu pilih Tambah ke Layar Utama.");
+  const p = installPrompt;
+  await p.prompt();
+  if ((await p.userChoice).outcome === "accepted") installPrompt = null;
+  syncInstall();
+});
+new MutationObserver(syncInstall).observe($("#top"), { childList: true });
+syncInstall();

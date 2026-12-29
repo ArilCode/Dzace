@@ -1,5 +1,5 @@
 // Naikkan angka versi setiap kali ada file yang diubah
-const VERSION = "dzace-v5";
+const VERSION = "dzace-v7";
 const FILES = [
   "./",
   "index.html",

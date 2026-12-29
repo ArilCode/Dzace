@@ -939,24 +939,17 @@ button:active {
   background: linear-gradient(160deg, #ffffff66, #ffffff00 50%), linear-gradient(160deg, #ee7b6c, #a52d24);
 }
 
+/* perbaikan: teks terpotong dan garis menimpa judul ayat */
 textarea {
-  field-sizing: content; /* tinggi ikut isi */
-  height: auto;
-  min-height: 3.5rem;
-  max-height: none;
   resize: none;
+  overflow: hidden;
 }
-
-/* sesuaikan selector dengan kartu ayatmu */
-fieldset {
-  border: 1px solid rgba(255,255,255,.12);
-  box-shadow: none;
+.ayat legend {
+  float: left;
+  width: 100%;
+  padding: 0;
+  margin-bottom: 10px;
 }
-fieldset > legend {
-  padding: 0 8px;
-}
-
-/* supaya isi paling bawah tidak tertutup navbar */
-form {
-  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+.ayat legend + * {
+  clear: both;
 }

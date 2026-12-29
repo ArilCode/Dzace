@@ -1,4 +1,7 @@
 const P = {
+  share: "M12 15V3m-5 5 5-5 5 5M5 12v8h14v-8",
+  download: "M12 3v12m-5-5 5 5 5-5M4 20h16",
+  upload: "M12 16V4m-5 5 5-5 5 5M4 20h16",
   edit: "M4 20h4L19 9l-4-4L4 16zM13 7l4 4",
   trash: "M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6",
   addlist: "M4 6h12M4 12h8M4 18h8M18 14v8M14 18h8",
@@ -147,7 +150,7 @@ const item = ([
   id,
   d,
 ]) => `<article class="card doa"><div class="row">${ic(CATS[catOf(d)], "big blue")}<div class="grow" data-open><b>${esc(d.title)}</b><small>${catOf(d)}</small></div><button class="star ${d.fav ? "on" : ""}" data-star="${id}" aria-label="Favorit">${ic("star")}</button></div>
-<div class="arab" data-open>${esc(d.text)}</div><div class="end">${badge(d)}</div><div class="more" hidden>${texts(d)}<button class="act" data-edit="${id}" aria-label="Ubah" title="Ubah">${ic("edit")}</button><button class="act danger" data-del="${id}" aria-label="Hapus" title="Hapus">${ic("trash")}</button></div></article>`;
+<div class="arab" data-open>${esc(d.text)}</div><div class="end">${badge(d)}</div><div class="more" hidden>${texts(d)}<button class="act" data-edit="${id}" aria-label="Ubah" title="Ubah">${ic("edit")}</button><button class="act danger" data-del="${id}" aria-label="Hapus" title="Hapus">${ic("trash")}</button><button class="act" data-card="${id}" aria-label="Bagikan kartu" title="Bagikan kartu">${ic("share")}</button><button class="act" data-file="${id}" aria-label="Simpan sebagai file" title="Simpan sebagai file">${ic("download")}</button></div></article>`;
 const found = () =>
   list()
     .filter(
@@ -168,7 +171,7 @@ const pages = {
     return [
       `<div class="bar"><span class="brand"><img src="svg/icon.svg" width="38" alt="">DZACE</span></div><p><b>Assalamu'alaikum</b></p><h1>Selamat datang di<br>DZACE!</h1><p class="sub">Jadikan setiap doa sebagai pengingat untuk selalu dekat dengan Allah.</p>`,
       `<div class="card mint center verse">${verseHtml()}</div><div class="stats">${stat3("doa", all.length, "Total Doa")}${stat3("check", ok, "Sudah Hafal")}${stat3("hafal", all.length - ok, "Belum Hafal", "orange")}</div>
-<div class="between"><h2>Progres Hafalan</h2><h2>${pct(all)}%</h2></div>${track(pct(all))}<div class="between"><h2>Doa Terbaru</h2><button class="link" data-go="doa">Lihat Semua ${ic("next")}</button></div>${l ? `<div class="card row" data-go="doa">${ic(CATS[catOf(l[1])], "big blue")}<div class="grow"><b>${esc(l[1].title)}</b><small>${catOf(l[1])}</small></div>${badge(l[1])}</div>` : ""}<footer>Dibuat oleh ACE<br>arilhidayat202@gmail.com</footer>`,
+<div class="between"><h2>Progres Hafalan</h2><h2>${pct(all)}%</h2></div>${track(pct(all))}<div class="between"><h2>Doa Terbaru</h2><button class="link" data-go="doa">Lihat Semua ${ic("next")}</button></div>${l ? `<div class="card row" data-go="doa">${ic(CATS[catOf(l[1])], "big blue")}<div class="grow"><b>${esc(l[1].title)}</b><small>${catOf(l[1])}</small></div>${badge(l[1])}</div>` : ""}<h2>Cadangan Data</h2><button class="btn" data-backup>${ic("download")}Simpan Semua ke File</button><button class="btn line" data-restore>${ic("upload")}Pulihkan dari File</button><footer>Dibuat oleh ACE<br>arilhidayat202@gmail.com</footer>`,
     ];
   },
   doa() {
@@ -472,8 +475,8 @@ pages.group = () => [
           id,
           g,
         ]) => `<details class="card"><summary><b>${esc(g.title)}</b><small>${g.items.length} ayat</small></summary>
-${g.items.map((a, i) => `<section class="verse-item"><span class="count">Ayat ${i + 1}</span>${a.title ? `<h2>${esc(a.title)}</h2>` : ""}<div class="arab">${esc(a.arab)}</div>${texts(a)}${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}</section>`).join("")}
-<button class="act" data-gedit="${id}" aria-label="Ubah atau tambah ayat" title="Ubah atau tambah ayat">${ic("addlist")}</button><button class="act danger" data-gdel="${id}" aria-label="Hapus kelompok" title="Hapus kelompok">${ic("trash")}</button></details>`,
+${g.items.map((a, i) => `<section class="verse-item"><span class="count">Ayat ${i + 1}</span>${a.title ? `<h2>${esc(a.title)}</h2>` : ""}<div class="arab">${esc(a.arab)}</div>${texts(a)}${a.note ? `<p class="note">${esc(a.note)}</p>` : ""}<button class="act" data-vcard="${id}:${i}" aria-label="Bagikan kartu ayat" title="Bagikan kartu ayat">${ic("share")}</button></section>`).join("")}
+<button class="act" data-gedit="${id}" aria-label="Ubah atau tambah ayat" title="Ubah atau tambah ayat">${ic("addlist")}</button><button class="act danger" data-gdel="${id}" aria-label="Hapus kelompok" title="Hapus kelompok">${ic("trash")}</button><button class="act" data-gfile="${id}" aria-label="Simpan kelompok sebagai file" title="Simpan kelompok sebagai file">${ic("download")}</button></details>`,
       )
       .join("") || '<p class="center">Belum ada kelompok doa.</p>'),
 ];
@@ -553,3 +556,184 @@ document.addEventListener("pointerdown", (e) => {
 });
 if ("serviceWorker" in navigator && location.protocol.startsWith("http"))
   navigator.serviceWorker.register("sw.js");
+
+/* kotak teks mengikuti panjang isinya */
+function grow(t) {
+  const y = scrollY;
+  t.style.height = "auto";
+  t.style.height = t.scrollHeight + 2 + "px";
+  scrollTo(0, y);
+}
+const growAll = () => document.querySelectorAll("textarea").forEach(grow);
+document.addEventListener("input", (e) => e.target.matches("textarea") && grow(e.target));
+new MutationObserver(growAll).observe($("#view"), { childList: true, subtree: true });
+window.addEventListener("resize", growAll);
+document.fonts?.ready.then(growAll);
+growAll();
+
+/* berbagi, cadangan, dan pemulihan */
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+const fileName = (t) => "dzace-" + (String(t).toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "doa");
+const saveFile = (title, doa, group) =>
+  download(new Blob([JSON.stringify({ app: "dzace", doa, group }, null, 2)], { type: "application/json" }), fileName(title) + ".json");
+
+function wrap(ctx, text, width) {
+  const lines = [];
+  for (const part of String(text).split("\n")) {
+    let line = "";
+    for (const word of part.split(" ")) {
+      const test = line ? line + " " + word : word;
+      if (ctx.measureText(test).width <= width) {
+        line = test;
+        continue;
+      }
+      if (line) lines.push(line);
+      line = "";
+      for (const ch of word) {
+        if (ctx.measureText(line + ch).width > width) {
+          lines.push(line);
+          line = "";
+        }
+        line += ch;
+      }
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+async function shareCard(title, d) {
+  await Promise.all([document.fonts.load("60px Amiri", d.arab), document.fonts.load("40px Inter")]).catch(() => {});
+  const c = document.createElement("canvas");
+  c.width = 1080;
+  c.height = 1920;
+  const x = c.getContext("2d");
+  const bg = x.createLinearGradient(0, 0, 0, 1920);
+  bg.addColorStop(0, "#04231a");
+  bg.addColorStop(1, "#2c6b55");
+  x.fillStyle = bg;
+  x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = "#faf7ee";
+  x.beginPath();
+  x.roundRect ? x.roundRect(60, 220, 960, 1540, 48) : x.rect(60, 220, 960, 1540);
+  x.fill();
+  const parts = [
+    [title, "800", 52, "Inter", "#0b4a36"],
+    [d.arab, "400", 76, "Amiri", "#14261f"],
+    [d.latin, "italic 400", 40, "Inter", "#2f7d4f"],
+    [d.mean, "400", 38, "Inter", "#14261f"],
+  ].filter((p) => p[0]);
+  let blocks, height, k = 1.05;
+  do {
+    k -= 0.05;
+    blocks = parts.map(([text, weight, size, family, color]) => {
+      const font = `${weight} ${size * k}px ${family}, serif`;
+      x.font = font;
+      return { font, color, rtl: family === "Amiri", step: size * k * (family === "Amiri" ? 2 : 1.5), lines: wrap(x, text, 840) };
+    });
+    height = blocks.reduce((h, b) => h + b.lines.length * b.step + 50, -50);
+  } while (height > 1420 && k > 0.35);
+  if (height > 1420) return alert("Teks terlalu panjang untuk satu kartu.");
+  x.textAlign = "center";
+  x.textBaseline = "middle";
+  let y = 990 - height / 2;
+  for (const b of blocks) {
+    x.font = b.font;
+    x.fillStyle = b.color;
+    x.direction = b.rtl ? "rtl" : "ltr";
+    for (const line of b.lines) {
+      x.fillText(line, 540, y + b.step / 2);
+      y += b.step;
+    }
+    y += 50;
+  }
+  x.direction = "ltr";
+  x.fillStyle = "#fff";
+  x.font = "800 64px Inter, sans-serif";
+  x.fillText("DZACE", 540, 130);
+  x.font = "32px Inter, sans-serif";
+  x.fillText("Tempat menyimpan setiap doa", 540, 1840);
+  c.toBlob(async (blob) => {
+    const file = new File([blob], fileName(title) + ".png", { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try {
+        return await navigator.share({ files: [file] });
+      } catch (e) {
+        if (e.name === "AbortError") return;
+      }
+    }
+    download(blob, file.name);
+  });
+}
+/* gabungkan tanpa menimpa data yang sudah ada */
+function merge(current, incoming, fields, prefix) {
+  const tidy = (raw) =>
+    Object.fromEntries(
+      fields.map((f) => {
+        if (f === "items") {
+          const items = Array.isArray(raw.items) ? raw.items : [];
+          return [f, items.map((a) => Object.fromEntries(["title", "arab", "latin", "mean", "note"].map((k) => [k, String(a?.[k] ?? "")])))];
+        }
+        return [f, f === "done" || f === "fav" ? raw[f] === true : String(raw[f] ?? "")];
+      }),
+    );
+  // status hafal dan favorit tidak membuat doa dianggap berbeda
+  const same = (a) => JSON.stringify(fields.filter((f) => f !== "done" && f !== "fav").map((f) => tidy(a)[f]));
+  const out = { ...current };
+  const known = new Set(Object.values(out).map(same));
+  let added = 0;
+  for (const [id, raw] of Object.entries(incoming || {})) {
+    if (!raw || typeof raw.title !== "string" || known.has(same(raw))) continue;
+    const key = /^[dg][a-z0-9]+$/.test(id) && !Object.hasOwn(out, id) ? id : prefix + Date.now().toString(36) + added;
+    out[key] = tidy(raw);
+    known.add(same(raw));
+    added++;
+  }
+  return [out, added];
+}
+function restore() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json,application/json";
+  input.onchange = async () => {
+    try {
+      const f = JSON.parse(await input.files[0].text());
+      if (f.app !== "dzace") throw 0;
+      const [doa, n] = merge(data, f.doa, ["title", "cat", "text", "latin", "mean", "done", "fav"], "d");
+      const [group, m] = merge(groups, f.group, ["title", "items"], "g");
+      if (m && !saveGroups(group)) return;
+      data = doa;
+      if (n) save();
+      render();
+      alert(`Selesai: ${n} doa dan ${m} kelompok ditambahkan.`);
+    } catch (e) {
+      alert("File tidak bisa dibaca. Pilih file cadangan DZACE (.json).");
+    }
+  };
+  input.click();
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-card],[data-file],[data-gfile],[data-vcard],[data-backup],[data-restore]");
+  if (!t) return;
+  const k = t.dataset;
+  if (k.card) {
+    const d = data[k.card];
+    shareCard(d.title, { ...d, arab: d.text });
+  }
+  if (k.vcard) {
+    const [id, i] = k.vcard.split(":");
+    const a = groups[id].items[i];
+    shareCard(a.title || groups[id].title, a);
+  }
+  if (k.file) saveFile(data[k.file].title, { [k.file]: data[k.file] }, {});
+  if (k.gfile) saveFile(groups[k.gfile].title, {}, { [k.gfile]: groups[k.gfile] });
+  if ("backup" in k) saveFile("cadangan-" + new Date().toISOString().slice(0, 10), data, groups);
+  if ("restore" in k) restore();
+});

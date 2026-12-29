@@ -953,3 +953,23 @@ textarea {
 .ayat legend + * {
   clear: both;
 }
+
+/* posisi tombol di kelompok doa */
+details.card { text-align: center; }
+details.card > summary { text-align: left; }
+.verse-item { position: relative; }
+.verse-item .act {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 11px;
+}
+.verse-item h2 { margin-top: 18px; }
+.verse-item:last-of-type {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  margin-bottom: 10px;
+}

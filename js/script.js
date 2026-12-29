@@ -659,12 +659,14 @@ async function shareCard(title, d) {
   x.font = "800 64px Inter, sans-serif";
   x.fillText("DZACE", 540, 130);
   x.font = "32px Inter, sans-serif";
-  x.fillText("Tempat menyimpan setiap doa", 540, 1840);
+  x.fillText("Tempat menyimpan setiap doa", 540, 1815);
+  x.font = "800 36px Inter, sans-serif";
+  x.fillText("dzace.vercel.app", 540, 1875);
   c.toBlob(async (blob) => {
     const file = new File([blob], fileName(title) + ".png", { type: "image/png" });
     if (navigator.canShare?.({ files: [file] })) {
       try {
-        return await navigator.share({ files: [file] });
+        return await navigator.share({ files: [file], text: "Simpan doa dan hafalan mu di Dzace: https://dzace.vercel.app" });
       } catch (e) {
         if (e.name === "AbortError") return;
       }
